@@ -1,5 +1,6 @@
 import { Input, Suggestion } from "../../components/Input";
 import { useState, useEffect } from "react";
+import { isAddress } from "viem";
 import type React from "react";
 
 interface EVMAddressInputProps {
@@ -46,6 +47,11 @@ export function EVMAddressInput({
     const hexRegex = /^0x[0-9a-fA-F]{40}$/;
     if (!hexRegex.test(address)) {
       setValidationError("Address contains invalid characters");
+      return;
+    }
+
+    if (!isAddress(address)) {
+      setValidationError("Invalid address");
       return;
     }
 
